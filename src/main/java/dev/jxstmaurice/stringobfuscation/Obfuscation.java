@@ -1,27 +1,22 @@
+package dev.jxstmaurice.stringobfuscation;
+
 import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
 
+/**
+ * String obfuscation via encoding and decoding
+ */
 public class Obfuscation {
-    /**
-     * Demonstrates string obfuscation via encoding and decoding
-     */
-    public static void main(String[] args) {
-        int k1 = 187;
-        int k2 = 67;
 
-        String original = "https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1";
-        int[][] enc = encS(original, k1, k2);
-
-        System.out.println(Arrays.toString(enc[0]));
-        System.out.println(Arrays.toString(enc[1]));
-
-        String decoded = decS(enc[0], enc[1], k1, k2);
-        System.out.println(decoded);
+    private Obfuscation() {
     }
 
-
     /**
-     * Encodes input string into two integer arrays
+     * Encodes input string into two integer arrays.
+     *
+     * @param input the string to encode
+     * @param k1    first key
+     * @param k2    second key
+     * @return array of two arrays: {@code [0] = d1}, {@code [1] = d2}
      */
     public static int[][] encS(String input, int k1, int k2) {
         byte[] chars = input.getBytes(StandardCharsets.UTF_8);
@@ -70,7 +65,13 @@ public class Obfuscation {
     }
 
     /**
-     * Decodes pixel arrays into string using keys
+     * Decodes pixel arrays into string using keys.
+     *
+     * @param d1 first array from {@link #encS(String, int, int)}
+     * @param d2 second array from {@link #encS(String, int, int)}
+     * @param k1 first key
+     * @param k2 second key
+     * @return the decoded string
      */
     public static String decS(int[] d1, int[] d2, int k1, int k2) {
         int width = d1.length + d2.length;
